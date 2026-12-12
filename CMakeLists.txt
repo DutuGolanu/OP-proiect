@@ -131,7 +131,6 @@ FetchContent_MakeAvailable(googletest)
 
 # external dependencies with find_package
 
-find_package(raylib CONFIG REQUIRED)
 
 ###############################################################################
 
