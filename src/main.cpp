@@ -51,18 +51,19 @@ int main() {
     */
     const int screenWidth = 800;
     const int screenHeight = 450;
-    const int moveSpeed = 25;
+    //const int moveSpeed = 25;
 
     InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
     SetTargetFPS(60);             
     //int posX,posY;;
     //float radius = 10.0f;
-    Color playerColor = BLACK;
+    //Color playerColor = BLACK;
     Player player;
     while (!WindowShouldClose())
     {
         BeginDrawing();
-        ClearBackground(RAYWHITE);        player.Update();
+        ClearBackground(RAYWHITE);
+        player.Update();
         EndDrawing();
     }
 
