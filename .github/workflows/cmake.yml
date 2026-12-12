@@ -51,6 +51,10 @@ jobs:
 
       - name: Run cppcheck
         uses: ./.github/actions/cppcheck
+        - name: Install X11 and raylib dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libglu1-mesa-dev libxcursor-dev libxinerama-dev libasound2-dev
 
   clang-tidy:
     name: "Clang-Tidy"
@@ -66,6 +70,10 @@ jobs:
 
       - name: Run clang-tidy
         uses: ./.github/actions/clang-tidy
+     - name: Install X11 and raylib dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libglu1-mesa-dev libxcursor-dev libxinerama-dev libasound2-dev
 
 
   build:
