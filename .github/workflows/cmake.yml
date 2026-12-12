@@ -46,15 +46,15 @@ jobs:
       # NOTE: consider updating this value in scripts/build_cppcheck.sh:4 when changing this value
       CPPCHECK_VER: "2.14.2"
     steps:
+      - name: Install X11 and raylib dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libglu1-mesa-dev libxcursor-dev libxinerama-dev libasound2-dev
       - name: Checkout repo
         uses: actions/checkout@v4
 
       - name: Run cppcheck
         uses: ./.github/actions/cppcheck
-        - name: Install X11 and raylib dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libglu1-mesa-dev libxcursor-dev libxinerama-dev libasound2-dev
 
   clang-tidy:
     name: "Clang-Tidy"
@@ -65,15 +65,15 @@ jobs:
     env:
       CLANG_VER: 18
     steps:
+      - name: Install X11 and raylib dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libglu1-mesa-dev libxcursor-dev libxinerama-dev libasound2-dev
       - name: Checkout repo
         uses: actions/checkout@v4
 
       - name: Run clang-tidy
         uses: ./.github/actions/clang-tidy
-     - name: Install X11 and raylib dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libglu1-mesa-dev libxcursor-dev libxinerama-dev libasound2-dev
 
 
   build:
