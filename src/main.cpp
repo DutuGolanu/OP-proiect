@@ -55,8 +55,8 @@ int main() {
 
     InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
     SetTargetFPS(60);             
-    int posX,posY;;
-    float radius = 10.0f;
+    //int posX,posY;;
+    //float radius = 10.0f;
     Color playerColor = BLACK;
     Player player;
     while (!WindowShouldClose())
