@@ -62,8 +62,7 @@ int main() {
     while (!WindowShouldClose())
     {
         BeginDrawing();
-        ClearBackground(RAYWHITE);
-        player.Update();
+        ClearBackground(RAYWHITE);        player.Update();
         EndDrawing();
     }
 
