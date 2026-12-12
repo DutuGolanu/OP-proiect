@@ -1,8 +1,12 @@
-#include <iostream>
-#include <array>
+//#include <iostream>
+//#include <array>
+#include "raylib.h"
+#include "../include/player.h"
+
+
 
 int main() {
-    std::cout << "Hello, world!\n";
+    /*std::cout << "Hello, world!\n";
     std::array<int, 100> v{};
     int nr;
     std::cout << "Introduceți nr: ";
@@ -44,5 +48,25 @@ int main() {
     /// std::ifstream fis("date.txt");
     /// for(int i = 0; i < nr2; ++i)
     ///     fis >> v2[i];
+    */
+    const int screenWidth = 800;
+    const int screenHeight = 450;
+    const int moveSpeed = 25;
+
+    InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
+    SetTargetFPS(60);             
+    int posX,posY;;
+    float radius = 10.0f;
+    Color playerColor = BLACK;
+    Player player;
+    while (!WindowShouldClose())
+    {
+        BeginDrawing();
+        ClearBackground(RAYWHITE);
+        player.Update();
+        EndDrawing();
+    }
+
+    CloseWindow();
     return 0;
 }
